@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز الحياة للخدمات التمريضية</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(0,123,255,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 10"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1.5" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="10" fill="url(%23grain)"/></svg>');
+            opacity: 0.5;
+        }
+
+        .header-content {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .main-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            font-weight: 400;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+
+        .header-tagline {
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            opacity: 0.9;
+        }
+
+        /* Services Section */
+        .services-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: #007bff;
+            margin-bottom: 60px;
+            font-weight: 700;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 25px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 0;
+        }
+
+        .service-card.selected {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 60px rgba(40, 167, 69, 0.4);
+            border-color: #28a745;
+        }
+
+        .service-card.selected::before {
+            opacity: 1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            color: #007bff;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+            transition: all 0.4s ease;
+        }
+
+        .service-card:hover .service-icon,
+        .service-card.selected .service-icon {
+            color: white;
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .service-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 2;
+            transition: color 0.4s ease;
+        }
+
+        .service-card:hover .service-title,
+        .service-card.selected .service-title {
+            color: white;
+        }
+
+        /* Coverage Section */
+        .coverage-section {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .coverage-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .coverage-icon {
+            font-size: 4rem;
+            opacity: 0.9;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .coverage-title {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .coverage-text {
+            font-size: 1.3rem;
+            opacity: 0.95;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .contact-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 50px;
+        }
+
+        .contact-btn {
+            flex: 1;
+            min-width: 280px;
+            padding: 25px 40px;
+            font-size: 1.4rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+        }
+
+        .call-btn {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+        }
+
+        .contact-btn:active {
+            transform: translateY(-4px);
+        }
+
+        /* Floating WhatsApp */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            animation: bounce 2s infinite;
+        }
+
+        .floating-whatsapp:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.6);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: #ccc;
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .contact-numbers {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .phone-number {
+            font-size: 1.2rem;
+            color: #007bff;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            background: rgba(0,123,255,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .phone-number:hover {
+            background: rgba(0,123,255,0.2);
+            color: #fff;
+        }
+
+        .footer-text {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .contact-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .contact-btn {
+                max-width: 350px;
+            }
+
+            .floating-whatsapp {
+                bottom: 20px;
+                right: 20px;
+                width: 60px;
+                height: 60px;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Selection animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .service-card {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .service-card:nth-child(1) { animation-delay: 0.1s; }
+        .service-card:nth-child(2) { animation-delay: 0.2s; }
+        .service-card:nth-child(3) { animation-delay: 0.3s; }
+        .service-card:nth-child(4) { animation-delay: 0.4s; }
+        .service-card:nth-child(5) { animation-delay: 0.5s; }
+        .service-card:nth-child(6) { animation-delay: 0.6s; }
+        .service-card:nth-child(7) { animation-delay: 0.7s; }
+        .service-card:nth-child(8) { animation-delay: 0.8s; }
+        .service-card:nth-child(9) { animation-delay: 0.9s; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1 class="main-title">مركز الحياة للخدمات التمريضية</h1>
+                <p class="subtitle">نغطي جميع أنحاء مطروح على مدار الساعة</p>
+                <p class="header-tagline">خدمات تمريضية منزلية - نصل إليك في جميع أنحاء مطروح</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section class="services-section">
+        <div class="container">
+            <h2 class="section-title">خدماتنا</h2>
+            <div class="services-grid" id="servicesGrid">
+                <div class="service-card" data-service="1">
+                    <div class="service-icon"><i class="fas fa-syringe"></i></div>
+                    <h3 class="service-title">تركيب محاليل</h3>
+                </div>
+                <div class="service-card" data-service="2">
+                    <div class="service-icon"><i class="fas fa-needle"></i></div>
+                    <h3 class="service-title">حقن عضل ووريد</h3>
+                </div>
+                <div class="service-card" data-service="3">
+                    <div class="service-icon"><i class="fas fa-tint"></i></div>
+                    <h3 class="service-title">تركيب كانيولا</h3>
+                </div>
+                <div class="service-card" data-service="4">
+                    <div class="service-icon"><i class="fas fa-lungs"></i></div>
+                    <h3 class="service-title">جلسات تنفس</h3>
+                </div>
+                <div class="service-card" data-service="5">
+                    <div class="service-icon"><i class="fas fa-user-friends"></i></div>
+                    <h3 class="service-title">رعاية كبار السن</h3>
+                </div>
+                <div class="service-card" data-service="6">
+                    <div class="service-icon"><i class="fas fa-heartbeat"></i></div>
+                    <h3 class="service-title">قياس ضغط وسكر</h3>
+                </div>
+                <div class="service-card" data-service="7">
+                    <div class="service-icon"><i class="fas fa-vial"></i></div>
+                    <h3 class="service-title">سحب عينات</h3>
+                </div>
+                <div class="service-card" data-service="8">
+                    <div class="service-icon"><i class="fas fa-user-md"></i></div>
+                    <h3 class="service-title">متابعة بعد العمليات</h3>
+                </div>
+                <div class="service-card" data-service="9">
+                    <div class="service-icon"><i class="fas fa-home"></i></div>
+                    <h3 class="service-title">تمريض منزلي 24 ساعة</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coverage Section -->
+    <section class="coverage-section">
+        <div class="container">
+            <div class="coverage-content">
+                <div class="coverage-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h2 class="coverage-title">منطقة التغطية</h2>
+                <p class="coverage-text">نقدم خدماتنا في جميع أنحاء مطروح</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 40px;">
+                <h2 style="font-size: clamp(1.8rem, 4vw, 2.5rem); color: #007bff; font-weight: 700; margin-bottom: 20px;">
+                    تواصل معنا الآن
+                </h2>
+                <p style="font-size: 1.3rem; color: #666;">احصل على الرعاية الطبية في منزلك بضغطة زر واحدة</p>
+            </div>
+            <div class="contact-buttons">
+                <a href="https://wa.me/201050927733?text=مرحباً، أود الاستفسار عن خدماتكم التمريضية" 
+                   class="contact-btn whatsapp-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    تواصل واتساب
+                    <span style="font-size: 1.1rem;">01050927733</span>
+                </a>
+                <a href="tel:+201225947616" class="contact-btn call-btn">
+                    <i class="fas fa-phone"></i>
+                    اتصال مباشر
+                    <span style="font-size: 1.1rem;">01225947616</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="contact-numbers">
+                    <a href="https://wa.me/201050927733" class="phone-number" target="_blank">
+                        <i class="fab fa-whatsapp"></i> 01050927733
+                    </a>
+                    <a href="tel:+201225947616" class="phone-number">
+                        <i class="fas fa-phone"></i> 01225947616
+                    </a>
+                </div>
+                <p class="footer-text">
+                    خدمة سريعة - فريق متخصص - تغطية كاملة لمحافظة مطروح
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating
